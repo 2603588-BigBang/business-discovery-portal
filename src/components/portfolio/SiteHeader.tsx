@@ -93,7 +93,7 @@ export function SiteHeader() {
                   aria-current={active === item.id ? "true" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "block rounded-md px-3 py-3 text-base font-medium transition-colors",
+                    "block rounded-md px-3 py-3 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                     active === item.id ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary",
                   )}
                 >

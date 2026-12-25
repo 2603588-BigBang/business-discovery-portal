@@ -41,20 +41,20 @@ export function Projects() {
                       Description, tools used and results to be added.
                     </p>
                   )}
-                  <div className="mt-auto pt-6">
+                  <div className="mt-auto pt-4">
                     {project.link ? (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-md text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                       >
                         View project
                         <ExternalLink className="size-4" aria-hidden="true" />
                         <span className="sr-only">: {project.title} (opens in a new tab)</span>
                       </a>
                     ) : (
-                      <p className="text-sm text-muted-foreground">Project link coming soon</p>
+                      <p className="flex min-h-11 items-center text-sm text-muted-foreground">Project link coming soon</p>
                     )}
                   </div>
                 </div>

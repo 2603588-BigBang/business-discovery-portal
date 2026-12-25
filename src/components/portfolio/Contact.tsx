@@ -66,7 +66,7 @@ export function Contact({ index }: { index: string }) {
           <p>
             {profile.name} · {profile.program}, {profile.university}
           </p>
-          <a href="#home" className="rounded-md font-medium text-deep-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight">
+          <a href="#home" className="inline-flex min-h-11 items-center rounded-md font-medium text-deep-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight">
             Back to top
           </a>
         </div>
