@@ -11,9 +11,9 @@ export function Skills() {
       title="What I'm currently learning"
       lead="These are skills in progress, not finished expertise. The list grows as my semester does."
     >
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((skill) => (
-          <li key={skill.name} className="rounded-xl border border-border bg-card p-6 shadow-card">
+          <li key={skill.name} className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-card">
             <div className="flex items-center justify-between gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
                 <TerminalSquare className="size-5" aria-hidden="true" />
@@ -22,8 +22,8 @@ export function Skills() {
                 Learning
               </span>
             </div>
-            <h3 className="mt-5 font-display text-xl font-semibold text-foreground">{skill.name}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{skill.note}</p>
+            <h3 className="mt-6 font-display text-xl font-semibold leading-snug text-foreground">{skill.name}</h3>
+            {skill.note ? <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{skill.note}</p> : null}
           </li>
         ))}
         {Array.from({ length: skillPlaceholders }, (_, i) => (

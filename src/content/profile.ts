@@ -17,7 +17,8 @@ export type Project = {
 
 export type Skill = {
   name: string;
-  note: string;
+  /** Optional one-line description; leave out until the owner supplies one */
+  note?: string;
 };
 
 export type Certification = {
@@ -48,8 +49,11 @@ export const profile = {
     "I have just started my degree in Cyber Security at Air University, Islamabad. I am at the beginning of the journey, building my foundations one course and one project at a time.",
     "My main interest is cyber AI security: how AI can help defend systems, and how AI systems themselves need to be kept safe.",
   ],
-  /** Placeholder shown in About until a personal goals statement is supplied. */
-  goals: null as string | null,
+  /** Personal goals statement shown in About; null shows a placeholder instead. */
+  goals:
+    "My goal is to build a strong foundation in network security and digital forensics during my degree, and pursue a career protecting critical systems against AI-driven threats." as
+      | string
+      | null,
 } as const;
 
 export const education = {
@@ -66,14 +70,14 @@ export const education = {
 };
 
 export const skills: Skill[] = [
-  {
-    name: "AI prompt writing",
-    note: "Learning to write clear, well-structured prompts to get useful results from AI tools.",
-  },
+  { name: "AI Prompt Engineering" },
+  { name: "HTML & CSS" },
+  { name: "Networking Fundamentals" },
+  { name: "Linux Basics" },
 ];
 
 /** Number of empty "to be added" slots shown beside the real skills. */
-export const skillPlaceholders = 2;
+export const skillPlaceholders = 0;
 
 export const projects: Project[] = [
   {

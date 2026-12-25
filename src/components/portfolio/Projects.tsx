@@ -34,7 +34,7 @@ export function Projects() {
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="font-mono text-xs font-medium uppercase tracking-wider text-primary">{project.area}</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground">{project.title}</h3>
+                  <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-foreground">{project.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description ?? project.topic}</p>
                   {project.description ? null : (
                     <p className="mt-4 rounded-lg border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">

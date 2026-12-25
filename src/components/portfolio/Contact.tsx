@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github, Linkedin, Lock, Mail, type LucideIcon } from "lucide-react";
 import { contactChannels, profile } from "@/content/profile";
+import { SectionHeading } from "./Section";
 
 const icons: Record<string, LucideIcon> = { Email: Mail, LinkedIn: Linkedin, GitHub: Github };
 
@@ -9,23 +10,20 @@ export function Contact({ index }: { index: string }) {
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="min-w-0">
-            <p className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-highlight">
-              <span aria-hidden="true" className="h-px w-8 bg-highlight" />
-              {index} · Contact
-            </p>
-            <h2 id="contact-title" className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              Let's connect
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-deep-muted sm:text-lg">
-              Instructors, classmates and internship reviewers are welcome to reach out through my public profiles once
-              they are listed here.
-            </p>
-            <p className="mt-6 flex max-w-md items-start gap-3 rounded-lg border border-deep-border bg-deep-raised px-4 py-3 text-sm text-deep-muted">
+            <SectionHeading
+              id="contact"
+              index={index}
+              eyebrow="Contact"
+              title="Let's connect"
+              lead="Instructors, classmates and internship reviewers are welcome to reach out through my public profiles once they are listed here."
+              surface="deep"
+            />
+            <p className="mt-8 flex max-w-md items-start gap-3 rounded-lg border border-deep-border bg-deep-raised px-4 py-3 text-sm text-deep-muted">
               <Lock className="mt-0.5 size-4 shrink-0 text-highlight" aria-hidden="true" />
               For privacy, personal phone numbers and home addresses are not shown on this site.
             </p>
           </div>
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {contactChannels.map((channel) => {
               const Icon = icons[channel.label] ?? Mail;
               const body = (
@@ -47,13 +45,13 @@ export function Contact({ index }: { index: string }) {
                     <a
                       href={channel.href}
                       {...(channel.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-xl border border-deep-border bg-deep-raised p-4 transition-colors hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+                      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-xl border border-deep-border bg-deep-raised p-5 transition-colors hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                     >
                       {body}
                       <ArrowUpRight className="size-5 text-deep-muted" aria-hidden="true" />
                     </a>
                   ) : (
-                    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-xl border border-dashed border-deep-border p-4">
+                    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-xl border border-dashed border-deep-border p-5">
                       {body}
                     </div>
                   )}
