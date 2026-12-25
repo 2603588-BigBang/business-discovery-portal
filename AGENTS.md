@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All portfolio text and lists live in `src/content/profile.ts`; section components in `src/components/portfolio/` only render it. Why: content updates never touch layout code.
+- Missing content is `null` or an empty list in the content file and renders as a labelled placeholder (or hides the section). Why: nothing unsupplied may be invented.
